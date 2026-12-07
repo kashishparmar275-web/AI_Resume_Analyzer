@@ -200,7 +200,7 @@ def register():
                          )
 
             conn.commit()
-            return "Registration Successful"
+            return redirect(url_for('login'))
 
         except sqlite3.IntegrityError:
             return "Email already registered"
