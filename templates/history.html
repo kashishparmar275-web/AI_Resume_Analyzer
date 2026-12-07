@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis History</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f5fb;
+            color: #252747;
+            padding: 30px 7%;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            color: #29265b;
+            font-size: 28px;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: white;
+            background: #6254c7;
+            padding: 10px 16px;
+            border-radius: 8px;
+            margin-left: 8px;
+            display: inline-block;
+        }
+
+        .history-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+        }
+
+        .filename {
+            color: #5145b5;
+            font-size: 20px;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .info {
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .job-card {
+            background: #f8f8ff;
+            border: 1px solid #e5e3f5;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        .job-card h3 {
+            color: #302b70;
+            margin-bottom: 10px;
+        }
+
+        .job-card p {
+            color: #555;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .match {
+            color: #16834a;
+            font-weight: bold;
+        }
+
+        .section-title {
+            margin-top: 20px;
+            color: #302b70;
+        }
+
+        .empty {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-radius: 12px;
+            color: #666;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 5%;
+            }
+
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav a {
+                margin: 5px 5px 0 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="header">
+        <h1>My Resume Analysis History</h1>
+
+        <div class="nav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('upload_resume') }}">Upload Resume</a>
+        </div>
+    </div>
+
+    {% if history %}
+
+        {% for item in history %}
+
+            <div class="history-card">
+
+                <h2 class="filename">{{ item['filename'] }}</h2>
+
+                <div class="info">
+                    <p><strong>Analysis Date:</strong> {{ item['analyzed_at'] }}</p>
+                    <p><strong>Total Characters:</strong> {{ item['total_characters'] }}</p>
+                    <p><strong>Extracted Skills:</strong> {{ item['extracted_skills'] }}</p>
+                </div>
+
+                <h2 class="section-title">Recommended Job Roles</h2>
+
+                {% for job in item['job_results'][:5] %}
+
+                    <div class="job-card">
+
+                        <h3>{{ job['Job Role'] }}</h3>
+
+                        <p><strong>Category:</strong> {{ job['Job Category'] }}</p>
+                        <p><strong>Experience:</strong> {{ job['Experience'] }}</p>
+
+                        <p class="match">
+                            Match Percentage: {{ job['Match Percentage'] }}%
+                        </p>
+
+                        <p><strong>Matched Core Skills:</strong>
+                            {{ job['Matched Core Skills'] | join(', ') }}
+                        </p>
+
+                        <p><strong>Missing Core Skills:</strong>
+                            {{ job['Missing Core Skills'] | join(', ') }}
+                        </p>
+
+                        <p><strong>Matched Additional Skills:</strong>
+                            {{ job['Matched Additional Skills'] | join(', ') }}
+                        </p>
+
+                        <p><strong>Missing Additional Skills:</strong>
+                            {{ job['Missing Additional Skills'] | join(', ') }}
+                        </p>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h2>No Resume History Found</h2>
+            <p>Upload your resume to see your analysis history here.</p>
+        </div>
+
+    {% endif %}
+
+</body>
+</html>

@@ -1,0 +1,8 @@
+Flask
+gunicorn
+pandas
+openpyxl
+python-docx
+PyPDF2
+Werkzeug
+python-dotenv

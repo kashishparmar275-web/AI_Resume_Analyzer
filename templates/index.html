@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Analyzer</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6ff;
+            color: #172554;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            background: white;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+            color: #4338ca;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #334155;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        .hero {
+            min-height: 480px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 70px 10%;
+            background: linear-gradient(120deg, #eef2ff, #e0e7ff);
+            gap: 40px;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #172554;
+        }
+
+        .hero h1 span {
+            color: #4f46e5;
+        }
+
+        .hero p {
+            font-size: 17px;
+            line-height: 1.7;
+            color: #475569;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-right: 12px;
+            background: #4f46e5;
+            color: white;
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #4f46e5;
+            border: 1px solid #4f46e5;
+        }
+
+        .hero-card {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(30, 41, 59, 0.10);
+            width: 300px;
+            text-align: center;
+        }
+
+        .hero-card .icon {
+            font-size: 65px;
+            margin-bottom: 15px;
+        }
+
+        .hero-card h3 {
+            margin-bottom: 12px;
+            color: #312e81;
+        }
+
+        .hero-card p {
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .features {
+            padding: 65px 8%;
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .subtitle {
+            color: #64748b;
+            margin-bottom: 35px;
+        }
+
+        .feature-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .feature {
+            background: white;
+            padding: 30px 22px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(30, 41, 59, 0.06);
+        }
+
+        .feature .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .feature h3 {
+            margin-bottom: 12px;
+            color: #3730a3;
+        }
+
+        .feature p {
+            color: #64748b;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        footer {
+            background: #172554;
+            color: white;
+            text-align: center;
+            padding: 22px;
+        }
+
+        @media (max-width: 700px) {
+            nav {
+                padding: 20px 5%;
+            }
+
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 55px 6%;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .hero-card {
+                width: 100%;
+            }
+
+            .feature-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">AI Resume Analyzer</div>
+
+        <div>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <h1>Build Your Career with <span>AI Resume Analyzer</span></h1>
+
+            <p>
+                Upload your resume, discover your skills,
+                analyze your job compatibility and find
+                career opportunities that match your profile.
+            </p>
+
+            <a href="/register" class="btn">Get Started</a>
+            <a href="/login" class="btn btn-secondary">Login</a>
+        </div>
+
+        <div class="hero-card">
+            <div class="icon">📄</div>
+            <h3>Smart Resume Analysis</h3>
+            <p>
+                Analyze your resume and identify matched skills,
+                missing skills and suitable job roles.
+            </p>
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <h2>Our Features</h2>
+        <p class="subtitle">
+            Tools to help you understand your career opportunities.
+        </p>
+
+        <div class="feature-container">
+
+            <div class="feature">
+                <div class="icon">📄</div>
+                <h3>Resume Analysis</h3>
+                <p>
+                    Upload your PDF or DOCX resume
+                    and extract important information and skills.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">🎯</div>
+                <h3>Job Matching</h3>
+                <p>
+                    Discover suitable job roles based on
+                    your resume skills and matching score.
+                </p>
+            </div>
+
+            <div class="feature">
+                <div class="icon">📊</div>
+                <h3>Skill Gap Analysis</h3>
+                <p>
+                    Identify matched and missing skills
+                    to understand where you can improve.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 AI Resume Analyzer | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>
