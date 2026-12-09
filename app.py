@@ -203,12 +203,11 @@ def register():
             return redirect(url_for('login'))
 
         except sqlite3.IntegrityError:
-            return "Email already registered"
+            return render_template('register.html', error="Email already registered. Please login.")
         finally:
             conn.close()
-
-
-    return render_template('register.html')
+            
+            return render_template('register.html', error="Email already registered. Please login.")  
 
 
 @app.route('/upload', methods=['GET', 'POST'])

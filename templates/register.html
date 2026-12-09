@@ -112,6 +112,10 @@
         </p>
 
         <form action="/register" method="POST">
+           
+            {% if error %}
+            <p style="color: red;">{{ error }}</p>
+            {% endif %}
 
             <label>Full Name</label>
             <input type="text"
