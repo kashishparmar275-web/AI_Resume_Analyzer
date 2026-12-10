@@ -183,9 +183,10 @@ def dashboard():
         top_job=top_job
     )
 
-@app.route('/register', methods=['GET','POST'])
+
+@app.route('/register', methods=['GET', 'POST'])
 def register():
-    if request.method =='POST':
+    if request.method == 'POST':
         name = request.form['name']
         email = request.form['email']
         password = request.form['password']
@@ -195,20 +196,23 @@ def register():
         conn = sqlite3.connect('users.db')
 
         try:
-            conn.execute('insert into users (name,email,password) values(?,?,?)',
-                         (name,email,hashed_password)
-                         )
-
+            conn.execute(
+                'INSERT INTO users (name, email, password) VALUES (?, ?, ?)',
+                (name, email, hashed_password)
+            )
             conn.commit()
             return redirect(url_for('login'))
 
         except sqlite3.IntegrityError:
-            return render_template('register.html', error="Email already registered. Please login.")
+            return render_template(
+                'register.html',
+                error="Email already registered. Please login."
+            )
+
         finally:
             conn.close()
-            
-            return render_template('register.html', error="Email already registered. Please login.")  
 
+    return render_template('register.html')
 
 @app.route('/upload', methods=['GET', 'POST'])
 def upload_resume():
