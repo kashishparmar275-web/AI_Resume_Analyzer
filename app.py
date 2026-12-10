@@ -71,25 +71,48 @@ def extract_pdf_text(file_path):
 
     return text
   # Skills Database
+
 skills_list = [
-    "Python",
-    "SQL",
-    "Excel",
-    "Power BI",
-    "Pandas",
-    "NumPy",
-    "Machine Learning",
-    "Deep Learning",
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "Flask",
-    "Data Analysis",
-    "Data Visualization",
-    "Statistics",
-    "MySQL",
-    "Communication",
-    "Problem Solving"
+    # Technical Skills
+    "Python", "SQL", "Excel", "Advanced Excel", "Power BI",
+    "Pandas", "NumPy", "Machine Learning", "Deep Learning",
+    "HTML", "CSS", "JavaScript", "Flask", "Data Analysis",
+    "Data Visualization", "Statistics", "MySQL", "Tableau",
+    "Data Cleaning", "KPI Reporting", "Problem Solving",
+
+    # HR Skills
+    "Human Resource Management", "Recruitment", "Recruitment Coordination",
+    "Talent Acquisition", "Employee Records", "Employee Management",
+    "Attendance Management", "Payroll Management", "Payroll Processing",
+    "HR Documentation", "HR Operations", "HRIS",
+    "Interview Scheduling", "Interview Coordination",
+    "Onboarding", "Employee Onboarding", "Training and Development",
+    "Performance Management", "Resume Screening",
+    "Candidate Screening", "Candidate Sourcing",
+    "Labour Laws", "Employee Engagement",
+
+    # Marketing Skills
+    "Digital Marketing", "Social Media Marketing", "SEO", "SEM",
+    "Content Marketing", "Email Marketing", "Market Research",
+    "Brand Management", "Campaign Management", "Google Analytics",
+
+    # Sales Skills
+    "Sales", "Lead Generation", "Customer Relationship Management",
+    "CRM", "Negotiation", "Client Management",
+    "Business Development", "Sales Reporting",
+
+    # Finance and Accounting Skills
+    "Accounting", "Financial Analysis", "Financial Reporting",
+    "Bookkeeping", "Budgeting", "Taxation",
+    "Accounts Payable", "Accounts Receivable",
+    "Tally", "GST", "Auditing",
+
+    # Administration and Customer Service
+    "Administration", "Office Management", "Documentation",
+    "Data Entry", "Record Management", "Customer Service",
+    "Customer Support", "Communication", "Time Management",
+    "Teamwork", "Leadership", "Attention to Detail",
+    "Organizational Skills", "Presentation Skills"
 ]
 
 

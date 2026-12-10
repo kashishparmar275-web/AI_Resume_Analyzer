@@ -1,27 +1,26 @@
 import pandas as pd
 
-
 # Load Job Roles Dataset
 df = pd.read_excel("Job_Roles_Dataset.xlsx")
 df = df.fillna('')
 
-# Display dataset information
 print("Total Job Roles:", len(df))
-print(df.head())  
+print(df.head())
 print("\nColumn Names:")
 print(df.columns.tolist())
+
 
 def match_job_roles(found_skills):
 
     results = []
 
-    resume_skills = [skill.lower() for skill in found_skills]
+    resume_skills = [skill.lower().strip() for skill in found_skills]
 
     for _, row in df.iterrows():
 
         core_skills = [
             skill.strip()
-            for skill in row['Core Skills'].split(';')
+            for skill in str(row['Core Skills']).split(';')
             if skill.strip()
         ]
 
@@ -32,10 +31,10 @@ def match_job_roles(found_skills):
         ]
 
         soft_skills = [
-             skill.strip()
-             for skill in str(row['Soft Skills']).split(';')
-             if skill.strip()
-         ]
+            skill.strip()
+            for skill in str(row['Soft Skills']).split(';')
+            if skill.strip()
+        ]
 
         matched_core = [
             skill for skill in core_skills
@@ -46,6 +45,7 @@ def match_job_roles(found_skills):
             skill for skill in additional_skills
             if skill.lower() in resume_skills
         ]
+
         matched_soft = [
             skill for skill in soft_skills
             if skill.lower() in resume_skills
@@ -93,12 +93,21 @@ def match_job_roles(found_skills):
                 if skill not in matched_soft
             ]
         })
-        results.sort(
-             key=lambda x: x['Match Percentage'],
-             reverse=True
+
+    # Sort results by match percentage
+    results.sort(
+        key=lambda x: x['Match Percentage'],
+        reverse=True
     )
 
-    return results
+    # Remove low-scoring recommendations
+    filtered_results = [
+        job for job in results
+        if job['Match Percentage'] >= 50
+    ]
+
+    return filtered_results if filtered_results else results[:5]
+
 
 if __name__ == "__main__":
 
