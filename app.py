@@ -154,7 +154,10 @@ def login():
                 session['user_name'] = user['name']
                 return redirect(url_for('dashboard'))
             else:
-                return "Invalid Email or Password"
+                return render_template(
+                    'login.html',
+                    error="Invalid email or password. Please try again."
+                    )
         finally:
             conn.close()
     return render_template('login.html')

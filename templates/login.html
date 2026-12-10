@@ -111,6 +111,12 @@
             Login to your AI Resume Analyzer account
         </p>
 
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
         <form action="/login" method="POST">
 
             <label>Email Address</label>

@@ -111,6 +111,12 @@
             Join AI Resume Analyzer and explore your career opportunities.
         </p>
 
+        {% if error %}
+        <div class="alert alert-danger">
+            {{ error }}
+        </div>
+        {% endif %}
+
         <form action="/register" method="POST">
            
             {% if error %}
